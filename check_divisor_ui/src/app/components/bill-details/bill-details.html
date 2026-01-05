@@ -1,0 +1,38 @@
+<div class="flex flex-col gap-2">
+  <h1 class="text-gray-900 dark:text-white text-3xl font-bold leading-tight">
+    Detalle de la Cuenta
+  </h1>
+  <p class="text-gray-500 dark:text-[#b9a89d] text-base">
+    Asigna productos a cada persona para dividir la cuenta exactamente.
+  </p>
+</div>
+
+<!-- Add Item Form -->
+<app-add-item-form></app-add-item-form>
+
+<!-- Added Items -->
+<div class="flex flex-col gap-4">
+  <h3
+    class="text-gray-900 dark:text-white text-lg font-bold px-1 flex items-center justify-between"
+  >
+    <span>Items Agregados</span>
+    <span
+      class="text-xs font-normal text-gray-500 bg-gray-100 dark:bg-border-dark px-2 py-1 rounded-lg"
+      >{{ 0 }} items</span
+    >
+  </h3>
+
+  @if (billService.items().length === 0) {
+  <div
+    class="text-center py-12 px-6 bg-surface-light dark:bg-surface-dark rounded-xl border border-dashed border-gray-300 dark:border-border-dark"
+  >
+    <span class="material-symbols-outlined text-5xl text-gray-400 dark:text-gray-500"
+      >receipt_long</span
+    >
+    <p class="mt-2 font-medium text-gray-700 dark:text-gray-300">No hay items en la cuenta.</p>
+    <p class="text-sm text-gray-500 dark:text-gray-400">Agrega un producto para empezar.</p>
+  </div>
+  } @else { @for (item of billService.items(); track item.id; let i = $index) {
+  <!-- <app-bill-item [item]="item" [itemIndex]="i"></app-bill-item> -->
+  } }
+</div>
