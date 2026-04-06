@@ -1,0 +1,42 @@
+<div
+  class="bg-surface-light dark:bg-surface-dark rounded-2xl border border-border-light dark:border-border-dark p-5 flex flex-col gap-4"
+>
+  <!-- Header -->
+  <div class="flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <span class="material-symbols-outlined text-primary">group</span>
+      <h3 class="text-gray-900 dark:text-white font-bold text-lg">Personas en la Mesa</h3>
+    </div>
+    <span class="text-3xl font-black text-primary">{{ billService.people().length }}</span>
+  </div>
+
+  <!-- Slider -->
+  <input
+    type="range"
+    min="1"
+    max="10"
+    [value]="billService.people().length"
+    (input)="billService.updatePeopleCount(+$any($event.target).value)"
+    class="w-full h-2 bg-gray-200 dark:bg-border-dark rounded-full appearance-none cursor-pointer accent-primary"
+  />
+
+  <!-- People list -->
+  <div class="flex flex-col gap-2">
+    @for (person of billService.people(); track person.id) {
+    <div class="flex items-center gap-3">
+      <div
+        class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold text-white shrink-0"
+        [style.background-color]="billService.personColors[(person.id - 1) % billService.personColors.length]"
+      >
+        {{ person.id }}
+      </div>
+      <input
+        type="text"
+        [value]="person.name"
+        (input)="billService.updatePersonName(person.id, $any($event.target).value)"
+        class="flex-1 rounded-xl border border-gray-200 dark:border-border-dark bg-gray-50 dark:bg-[#27201c] text-gray-900 dark:text-white px-3 h-9 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none"
+      />
+    </div>
+    }
+  </div>
+</div>

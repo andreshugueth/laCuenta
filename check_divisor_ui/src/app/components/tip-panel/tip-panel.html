@@ -1,0 +1,58 @@
+<div
+  class="bg-surface-light dark:bg-surface-dark rounded-2xl border border-border-light dark:border-border-dark p-5 flex flex-col gap-4"
+>
+  <!-- Header -->
+  <div class="flex items-center gap-2">
+    <span class="material-symbols-outlined text-primary">payments</span>
+    <h3 class="text-gray-900 dark:text-white font-bold text-lg">Propina Global</h3>
+  </div>
+
+  <!-- Preset buttons + custom toggle -->
+  <div class="flex gap-2">
+    @for (preset of presets; track preset) {
+    <button
+      (click)="selectPreset(preset)"
+      class="flex-1 h-10 rounded-xl font-bold text-sm transition-all border"
+      [class.bg-primary]="billService.tipPercentage() === preset"
+      [class.text-white]="billService.tipPercentage() === preset"
+      [class.border-primary]="billService.tipPercentage() === preset"
+      [class.border-gray-200]="billService.tipPercentage() !== preset"
+      [class.dark:border-border-dark]="billService.tipPercentage() !== preset"
+      [class.text-gray-700]="billService.tipPercentage() !== preset"
+      [class.dark:text-gray-200]="billService.tipPercentage() !== preset"
+    >
+      {{ preset }}%
+    </button>
+    }
+    <button
+      (click)="showCustomInput.set(!showCustomInput())"
+      class="w-10 h-10 rounded-xl font-bold text-sm transition-all border flex items-center justify-center"
+      [class.bg-primary]="showCustomInput()"
+      [class.text-white]="showCustomInput()"
+      [class.border-primary]="showCustomInput()"
+      [class.border-gray-200]="!showCustomInput()"
+      [class.dark:border-border-dark]="!showCustomInput()"
+      [class.text-gray-700]="!showCustomInput()"
+      [class.dark:text-gray-200]="!showCustomInput()"
+      title="Propina personalizada"
+    >
+      <span class="material-symbols-outlined text-[18px]">edit</span>
+    </button>
+  </div>
+
+  <!-- Custom input -->
+  @if (showCustomInput()) {
+  <div class="flex items-center gap-2">
+    <input
+      type="number"
+      min="0"
+      max="100"
+      [value]="billService.tipPercentage()"
+      (input)="billService.setTip(+$any($event.target).value)"
+      class="flex-1 rounded-xl border border-gray-200 dark:border-border-dark bg-gray-50 dark:bg-[#27201c] text-gray-900 dark:text-white px-3 h-10 text-sm focus:border-primary focus:ring-1 focus:ring-primary outline-none"
+      placeholder="Ej. 12"
+    />
+    <span class="text-gray-500 dark:text-gray-400 font-semibold">%</span>
+  </div>
+  }
+</div>

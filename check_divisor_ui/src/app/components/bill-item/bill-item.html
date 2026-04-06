@@ -1,0 +1,56 @@
+<div
+  class="bg-surface-light dark:bg-surface-dark rounded-2xl border border-border-light dark:border-border-dark p-4 flex flex-col gap-3"
+>
+  <!-- Row 1: Item info + remove -->
+  <div class="flex items-center gap-3">
+    <span class="text-2xl">{{ item().emoji }}</span>
+    <div class="flex-1 min-w-0">
+      <p class="font-bold text-gray-900 dark:text-white truncate">{{ item().name }}</p>
+      <p class="text-xs text-gray-500 dark:text-gray-400">
+        {{ item().category }} · x{{ item().quantity }} · ${{ item().price.toFixed(2) }}
+      </p>
+    </div>
+    <button
+      (click)="billService.removeItem(item().id)"
+      class="text-red-500 hover:text-red-600 text-sm font-medium shrink-0 transition-colors"
+    >
+      Eliminar
+    </button>
+  </div>
+
+  <!-- Row 2: Payer assignment -->
+  <div class="flex items-center gap-2 flex-wrap">
+    <span class="text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wide"
+      >Paga:</span
+    >
+    @for (person of billService.people(); track person.id) {
+    <button
+      (click)="togglePerson(person)"
+      [disabled]="isAtCapacity(person)"
+      [title]="person.name"
+      class="relative w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all border-2"
+      [class.opacity-40]="isAtCapacity(person)"
+      [class.cursor-not-allowed]="isAtCapacity(person)"
+      [style.border-color]="getPersonColor(person)"
+      [style.background-color]="isAssigned(person) ? getPersonColor(person) : 'transparent'"
+      [style.color]="isAssigned(person) ? '#fff' : getPersonColor(person)"
+    >
+      {{ person.id }}
+      @if (getPersonUnitCount(person) > 1) {
+        <span
+          class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-primary text-white text-[10px] flex items-center justify-center"
+        >
+          {{ getPersonUnitCount(person) }}
+        </span>
+      }
+    </button>
+    }
+  </div>
+
+  <!-- Row 3: Per-unit cost (conditional) -->
+  @if (showPerUnit()) {
+  <p class="text-xs text-gray-500 dark:text-gray-400">
+    (${{ perUnitCost().toFixed(2) }} c/u)
+  </p>
+  }
+</div>

@@ -18,7 +18,7 @@
     <span>Items Agregados</span>
     <span
       class="text-xs font-normal text-gray-500 bg-gray-100 dark:bg-border-dark px-2 py-1 rounded-lg"
-      >{{ 0 }} items</span
+      >{{ billService.items().length }} items</span
     >
   </h3>
 
@@ -33,6 +33,6 @@
     <p class="text-sm text-gray-500 dark:text-gray-400">Agrega un producto para empezar.</p>
   </div>
   } @else { @for (item of billService.items(); track item.id; let i = $index) {
-  <!-- <app-bill-item [item]="item" [itemIndex]="i"></app-bill-item> -->
+  <app-bill-item [item]="item" [itemIndex]="i" />
   } }
 </div>

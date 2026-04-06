@@ -3,7 +3,16 @@
     <app-bill-details></app-bill-details>
   </div>
   <div class="lg:col-span-5">
-    <!-- <app-summary></app-summary> -->
+    <div class="flex flex-col gap-6">
+      <app-people-panel />
+      <app-tip-panel />
+      <app-summary-panel />
+      <button
+        (click)="billService.resetCalculator()"
+        class="w-full h-11 rounded-xl border border-red-300 dark:border-red-800 text-red-500 dark:text-red-400 font-semibold text-sm hover:bg-red-50 dark:hover:bg-red-950 transition-colors"
+      >
+        Reiniciar Calculadora
+      </button>
+    </div>
   </div>
 </div>
-

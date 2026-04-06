@@ -1,0 +1,43 @@
+<div
+  class="bg-surface-light dark:bg-surface-dark rounded-2xl border border-border-light dark:border-border-dark p-5 flex flex-col gap-4"
+>
+  <!-- Header -->
+  <div class="flex items-center gap-2">
+    <span class="material-symbols-outlined text-primary">receipt</span>
+    <h3 class="text-gray-900 dark:text-white font-bold text-lg">Totales a Pagar</h3>
+  </div>
+
+  <!-- Per-person rows -->
+  <div class="flex flex-col gap-3">
+    @for (pt of billService.personTotals(); track pt.person.id; let i = $index) {
+    <div class="flex items-center gap-3">
+      <div
+        class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold text-white shrink-0"
+        [style.background-color]="billService.personColors[(pt.person.id - 1) % billService.personColors.length]"
+      >
+        {{ pt.person.id }}
+      </div>
+      <div class="flex-1 min-w-0">
+        <p class="font-semibold text-gray-900 dark:text-white text-sm truncate">
+          {{ pt.person.name }}
+        </p>
+        @if (pt.tip > 0) {
+        <p class="text-xs text-gray-500 dark:text-gray-400">
+          Incl. ${{ fmt(pt.tip) }} propina
+        </p>
+        }
+      </div>
+      <span class="font-bold text-gray-900 dark:text-white">${{ fmt(pt.total) }}</span>
+    </div>
+    }
+  </div>
+
+  <!-- Divider -->
+  <div class="border-t border-border-light dark:border-border-dark"></div>
+
+  <!-- Grand total -->
+  <div class="flex items-center justify-between">
+    <span class="text-gray-700 dark:text-gray-300 font-semibold">Total Factura</span>
+    <span class="text-xl font-black text-primary">${{ fmt(billService.grandTotal()) }}</span>
+  </div>
+</div>

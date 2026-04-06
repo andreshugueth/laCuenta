@@ -144,5 +144,6 @@ export class BillService {
     this.items.set([]);
     this.people.set([]);
     this.tipPercentage.set(0);
+    this.updatePeopleCount(2);
   }
 }
